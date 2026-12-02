@@ -103,7 +103,7 @@ registerRoute(
   })
 );
 
-const SNOOZE_ENDPOINT = "https://nubpxsrhnaulmxokhrgb.supabase.co/functions/v1/snooze-reminder";
+const SNOOZE_ENDPOINT = "https://fpacetpfhudbimcrxcaa.supabase.co/functions/v1/snooze-reminder";
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
