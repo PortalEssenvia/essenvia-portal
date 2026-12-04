@@ -9,6 +9,7 @@ import type { PracticeId } from "../types";
 import { cn } from "@/lib/utils";
 import { NightStreakCard } from "./NightStreakCard";
 import { NightTrendCard } from "./NightTrendCard";
+import { WeeklyTrendsPanel } from "./WeeklyTrendsPanel";
 import { DayDetailDialog, type DayDetail } from "./DayDetailDialog";
 import { downloadCsv, downloadPdf } from "../lib/exportHistory";
 import {
@@ -231,6 +232,9 @@ export function HistoryView() {
           <p className="font-display text-3xl text-verde-profundo">{adherence}%</p>
         </Card>
       </div>
+
+      {/* Weekly trends + on-demand AI summary */}
+      <WeeklyTrendsPanel />
 
       {/* Night streak */}
       <NightStreakCard logs={allLogs} />
