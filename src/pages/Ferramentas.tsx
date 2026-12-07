@@ -321,9 +321,9 @@ const Ferramentas = () => {
 
             {/* Histórico & evolução do usuário ao longo do tempo */}
             <TabsContent value="historico">
-              <Card className="p-6 md:p-8 bg-card shadow-soft border-bege">
+              <div className="min-w-0">
                 <HistoryView />
-              </Card>
+              </div>
             </TabsContent>
 
             {/* Ativar/desativar lembretes por prática e definir horários */}

@@ -171,10 +171,12 @@ export function HistoryView() {
 
   return (
     <div className="space-y-6">
+      <WeeklyTrendsPanel />
+
       {/* Range selector */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
+      <div className="flex items-center justify-between flex-wrap gap-3 border-t border-border pt-8">
         <div>
-          <h3 className="font-display text-2xl text-verde-profundo">Histórico & Evolução</h3>
+          <h3 className="font-display text-2xl text-verde-profundo">Histórico de práticas</h3>
           <p className="text-sm text-muted-foreground">
             Acompanhe sua jornada e veja como você está evoluindo.
           </p>
@@ -232,9 +234,6 @@ export function HistoryView() {
           <p className="font-display text-3xl text-verde-profundo">{adherence}%</p>
         </Card>
       </div>
-
-      {/* Weekly trends + on-demand AI summary */}
-      <WeeklyTrendsPanel />
 
       {/* Night streak */}
       <NightStreakCard logs={allLogs} />
