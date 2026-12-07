@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -43,6 +43,7 @@ export function WeeklyTrendsPanel() {
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState("");
+  const selectedWeekRef = useRef<string | undefined>(undefined);
 
   const request = useCallback(async (action: Action, weekStart?: string) => {
     if (!user) throw new Error("Entre para ver suas tendências.");
@@ -76,12 +77,14 @@ export function WeeklyTrendsPanel() {
   }, [request, user]);
 
   useEffect(() => {
+    selectedWeekRef.current = data?.selectedWeekStart;
+  }, [data?.selectedWeekStart]);
+
+  useEffect(() => {
     void loadTrends();
-    const refresh = () => { if (data) void loadTrends(data.selectedWeekStart); };
+    const refresh = () => { void loadTrends(selectedWeekRef.current); };
     window.addEventListener("practice-logs-changed", refresh);
     return () => window.removeEventListener("practice-logs-changed", refresh);
-    // A seleção é enviada novamente ao gerar ou clicar no gráfico.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadTrends]);
 
   const generate = async () => {
