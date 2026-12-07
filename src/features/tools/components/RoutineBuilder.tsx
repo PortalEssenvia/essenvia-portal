@@ -187,10 +187,10 @@ export function RoutineBuilder({ practicesCfg, practicesDone, onPracticeDone }: 
   };
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6 [&_p]:hyphens-none">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h3 className="font-display text-2xl text-verde-profundo">Minha Rotina</h3>
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl leading-snug text-verde-profundo">Minha Rotina</h3>
           <p className="text-sm text-muted-foreground">{completed} de {total} atividades concluídas {minutesUntilNext != null && next && `· próxima em ${minutesUntilNext} min`}</p>
         </div>
         <div className="flex gap-2 flex-wrap w-full sm:w-auto">
@@ -240,27 +240,29 @@ export function RoutineBuilder({ practicesCfg, practicesDone, onPracticeDone }: 
                     "flex-1 min-w-0 rounded-xl border p-2.5 sm:p-3 transition-smooth",
                     cur ? "border-dourado bg-dourado/10 shadow-card" : isDone ? "border-verde-medio/40 bg-verde-medio/5" : "border-bege bg-bege-claro/60"
                   )}>
-                    <div className="flex flex-wrap items-start gap-2">
-                      <span className="text-lg sm:text-xl shrink-0">{categoryIcon(a.category)}</span>
-                      <div className="flex-1 min-w-0">
-                        <p className={cn("font-medium text-verde-profundo break-words", isDone && "line-through opacity-60")}>{a.name}</p>
-                        <p className="text-xs text-muted-foreground">{a.startTime} – {a.endTime} · {dur} min · {a.category}</p>
-                        {a.notes && <p className="text-xs text-muted-foreground mt-1">{a.notes}</p>}
+                    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 gap-y-2 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+                      <span className="text-lg sm:text-xl shrink-0" aria-hidden="true">{categoryIcon(a.category)}</span>
+                      <div className="min-w-0">
+                        <p className={cn("font-medium leading-normal text-verde-profundo break-words", isDone && "line-through opacity-60")}>{a.name}</p>
+                        <p className="mt-1 flex flex-wrap gap-x-1 text-xs leading-relaxed text-muted-foreground"><span className="whitespace-nowrap">{a.startTime} – {a.endTime}</span><span>· {dur} min</span><span>· {a.category}</span></p>
+                        {a.notes && <p className="text-xs leading-relaxed text-muted-foreground mt-1 break-words">{a.notes}</p>}
                       </div>
+                      <div className="col-span-2 flex justify-end gap-1 lg:col-span-1">
                       {/* FIX 02: handleToggleDone sincroniza entre as duas telas */}
-                      <Button size="icon" variant="ghost" onClick={() => handleToggleDone(a)} className={cn(isDone && "text-verde-medio")}><Check className="w-4 h-4" /></Button>
+                      <Button size="icon" variant="ghost" aria-label={`${isDone ? "Desmarcar" : "Concluir"} ${a.name}`} title={isDone ? "Desmarcar" : "Concluir"} onClick={() => handleToggleDone(a)} className={cn("h-11 w-11 shrink-0", isDone && "text-verde-medio")}><Check className="w-4 h-4" /></Button>
                       {!a.practiceId && (
                         <>
                           <Dialog open={editingId === a.id} onOpenChange={(o) => setEditingId(o ? a.id : null)}>
-                            <DialogTrigger asChild><Button size="icon" variant="ghost"><Pencil className="w-4 h-4" /></Button></DialogTrigger>
+                            <DialogTrigger asChild><Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" aria-label={`Editar ${a.name}`} title="Editar"><Pencil className="w-4 h-4" /></Button></DialogTrigger>
                             <DialogContent>
                               <DialogHeader><DialogTitle>Editar atividade</DialogTitle></DialogHeader>
                               <ActivityForm initial={a} onSave={(p) => { setActivities(activities.map((x) => x.id === a.id ? { ...x, ...p } : x)); setEditingId(null); }} onCancel={() => setEditingId(null)} />
                             </DialogContent>
                           </Dialog>
-                          <Button size="icon" variant="ghost" onClick={() => setActivities(activities.filter((x) => x.id !== a.id))}><Trash2 className="w-4 h-4" /></Button>
+                          <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" aria-label={`Excluir ${a.name}`} title="Excluir" onClick={() => setActivities(activities.filter((x) => x.id !== a.id))}><Trash2 className="w-4 h-4" /></Button>
                         </>
                       )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -274,15 +276,17 @@ export function RoutineBuilder({ practicesCfg, practicesDone, onPracticeDone }: 
             // FIX 02: usa isActivityDone que considera ambas as fontes
             const isDone = isActivityDone(a);
             return (
-              <div key={a.id} className={cn("flex items-center gap-3 p-3 rounded-lg border", isDone ? "bg-verde-medio/5 border-verde-medio/40" : "bg-bege-claro/60 border-bege")}>
-                <span className="text-xl">{categoryIcon(a.category)}</span>
-                <div className="flex-1 min-w-0">
-                  <p className={cn("font-medium text-verde-profundo", isDone && "line-through opacity-60")}>{a.name}</p>
-                  <p className="text-xs text-muted-foreground">{a.startTime} – {a.endTime} · {a.category}</p>
+              <div key={a.id} className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 gap-y-2 p-3 rounded-lg border lg:grid-cols-[auto_minmax(0,1fr)_auto]", isDone ? "bg-verde-medio/5 border-verde-medio/40" : "bg-bege-claro/60 border-bege")}>
+                <span className="text-xl" aria-hidden="true">{categoryIcon(a.category)}</span>
+                <div className="min-w-0">
+                  <p className={cn("font-medium leading-normal text-verde-profundo break-words", isDone && "line-through opacity-60")}>{a.name}</p>
+                  <p className="mt-1 flex flex-wrap gap-x-1 text-xs leading-relaxed text-muted-foreground"><span className="whitespace-nowrap">{a.startTime} – {a.endTime}</span><span>· {a.category}</span></p>
                 </div>
+                <div className="col-span-2 flex justify-end gap-1 lg:col-span-1">
                 {/* FIX 02: handleToggleDone sincroniza entre as duas telas */}
-                <Button size="icon" variant="ghost" onClick={() => handleToggleDone(a)}><Check className={cn("w-4 h-4", isDone && "text-verde-medio")} /></Button>
-                {!a.practiceId && <Button size="icon" variant="ghost" onClick={() => setActivities(activities.filter((x) => x.id !== a.id))}><Trash2 className="w-4 h-4" /></Button>}
+                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" aria-label={`${isDone ? "Desmarcar" : "Concluir"} ${a.name}`} title={isDone ? "Desmarcar" : "Concluir"} onClick={() => handleToggleDone(a)}><Check className={cn("w-4 h-4", isDone && "text-verde-medio")} /></Button>
+                {!a.practiceId && <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" aria-label={`Excluir ${a.name}`} title="Excluir" onClick={() => setActivities(activities.filter((x) => x.id !== a.id))}><Trash2 className="w-4 h-4" /></Button>}
+                </div>
               </div>
             );
           })}

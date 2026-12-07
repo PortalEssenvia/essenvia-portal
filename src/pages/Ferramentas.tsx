@@ -187,7 +187,7 @@ const Ferramentas = () => {
       <section className="pb-24 -mt-6">
         <div className="container">
           <Tabs defaultValue="praticas" className="w-full">
-            <TabsList className="bg-bege border border-bege mb-8">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 bg-bege border border-bege mb-8 sm:inline-flex sm:w-auto">
               <TabsTrigger value="praticas">🌿 Práticas</TabsTrigger>
               <TabsTrigger value="rotina">📅 Minha Rotina</TabsTrigger>
               <TabsTrigger value="historico">📈 Histórico</TabsTrigger>
@@ -310,7 +310,7 @@ const Ferramentas = () => {
              * também aparece como concluída automaticamente (e vice-versa via onPracticeDone).
              */}
             <TabsContent value="rotina">
-              <Card className="p-6 md:p-8 bg-card shadow-soft border-bege">
+              <Card className="min-w-0 p-3 sm:p-6 md:p-8 bg-card shadow-soft border-bege">
                 <RoutineBuilder
                   practicesCfg={cfg}
                   practicesDone={done}
