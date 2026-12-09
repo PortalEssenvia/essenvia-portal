@@ -5,8 +5,8 @@
 - [x] Testar cálculos, geração de IA e fluxo autenticado em tela móvel (24 testes automáticos e teste real em 360 px aprovados).
 
 # Destaque das tendências semanais
-- [ ] Priorizar o painel semanal, destacar a comparação e tornar o gráfico e os indicadores mais claros no celular.
-- [ ] Verificar navegação entre semanas, layout e testes existentes.
+- [x] Priorizar o painel semanal, destacar a comparação e tornar o gráfico e os indicadores mais claros no celular.
+- [x] Verificar navegação anterior/seguinte com dados simulados, layout em 320, 393, 768 e 1440 px sem rolagem horizontal ou erros, e os 4 testes existentes; leitura autenticada do banco externo não verificada nesta revisão visual.
 
 # Layout móvel de Minha Rotina
 - [x] Separar títulos e controles para evitar palavras quebradas e horários comprimidos na linha do tempo e na lista.

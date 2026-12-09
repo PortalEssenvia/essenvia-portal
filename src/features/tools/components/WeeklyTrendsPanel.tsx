@@ -31,6 +31,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import { useLocalDay } from "../hooks/useLocalDay";
 import {
+  addDays,
   formatWeekRange,
   type WeekMetric,
   type WeeklyTrendsResult,
@@ -164,7 +165,7 @@ export function WeeklyTrendsPanel() {
               </div>
               <div className="flex shrink-0 gap-1">
                 <Button variant="outline" size="icon" className="h-11 w-11" aria-label="Semana anterior" title="Semana anterior" disabled={loading || selectedIndex <= 0} onClick={() => { const week = data.weeks[selectedIndex - 1]; if (week) void loadTrends(week.weekStart); }}><ChevronLeft className="h-4 w-4" /></Button>
-                <Button variant="outline" size="icon" className="h-11 w-11" aria-label="Semana seguinte" title="Semana seguinte" disabled={loading || selectedIndex < 0 || selectedIndex >= data.weeks.length - 1} onClick={() => { const week = data.weeks[selectedIndex + 1]; if (week) void loadTrends(week.weekStart); }}><ChevronRight className="h-4 w-4" /></Button>
+                <Button variant="outline" size="icon" className="h-11 w-11" aria-label="Semana seguinte" title="Semana seguinte" disabled={loading || selectedIsCurrent} onClick={() => void loadTrends(addDays(data.selectedWeekStart, 7))}><ChevronRight className="h-4 w-4" /></Button>
               </div>
             </div>
 
